@@ -171,7 +171,9 @@ Base class used for inheritance
 Sends a content to Telegram
 ### CreateInlineKeyboard
 Creates an inline keyboard
-### Example
+
+**Example**
+
 ```lua=
 local keyword = "Cat"
 
