@@ -208,8 +208,8 @@ Adds a chat in message receivers' list
 **Arguments**
 1. `String chatId`
 
-### RemoveChatAddChat
-Adds a chat from message receivers' list
+### RemoveChat
+Removes a chat from message receivers' list
 
 **Arguments**
 1. `String chatId`
