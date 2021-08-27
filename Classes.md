@@ -1,19 +1,25 @@
 # Bot
 
 ## Methods
-### **Request**
+### Request
 Makes a request with given method and provided data
-#### Arguments
+
+**Arguments**
+
 1. `String method` Method to pass
 1. `Table data` Data to pass
 1. `(Optional) Function callback` Callback if request had success
 
-### **Queue**
+### Queue
 Adds a function in bot's processing queue
-#### Arguments
+
+**Arguments**
+
 1. `Function func` Function to queue
 1. `Vararg` Arguments to pass to function
-#### Example
+
+**Example**
+
 ```lua
 bot:Queue(function(bot, text, parseMode)
     bot:Request("sendMessage", {
@@ -23,16 +29,20 @@ bot:Queue(function(bot, text, parseMode)
 end, "Hello", "HTML")
 ```
 
-### **SyncCommands**
+### SyncCommands
 Syncs all commands with Telegram, so we can use autocompletion
 
-### **CreateCommand**
+### CreateCommand
 Creates a command
 
 *Note: Always finish creation by Validate method*
-#### Return
+
+**Return**
+
 1. `Command command`
-#### Example
+
+**Example**
+
 ```lua
 bot:CreateCommand()
     :SetName("dice")
@@ -45,11 +55,15 @@ bot:CreateCommand()
 :Validate()
 ```
 
-### **CreateMessage**
+### CreateMessage
 Creates a message with text
-### Return
+
+**Return**
+
 1. `Message message`
-### Example
+
+**Example**
+
 ```lua
 bot:CreateMessage()
     :SetText("Hey, it's my first *message*")
@@ -59,11 +73,15 @@ bot:CreateMessage()
 :Send()
 ```
 
-### **CreateDice**
+### CreateDice
 Creates a message with dice
-### Return
+
+**Return**
+
 1. `Dice dice`
-### Example
+
+**Example**
+
 ```lua=
 bot:CreateDice()
     :ChangeEmoji("bowling")
@@ -71,11 +89,15 @@ bot:CreateDice()
 :Send()
 ```
 
-### **CreateVote**
+### CreateVote
 Creates a vote (poll)
-### Return
+
+**Return**
+
 1. `Vote vote`
-### Example
+
+**Example**
+
 ```lua=
 bot:CreateVote()
     :SetQuestion("How are you today?")
@@ -89,40 +111,52 @@ bot:CreateVote()
 ```
 
 ## Hooks
-### **OnRequest**
+### OnRequest
 Hook is called when request started
-#### Return
+
+**Return**
+
 1. `String method`
 1. `Table data`
 
-### **OnMessage**
+### OnMessage
 Hook is called when bot has received a message
 
 *Example: Someone typed in chat*
-#### **Return**
+
+**Return**
+
 1. `String text` Text, which received bot
 
-### **OnCallback**
+### OnCallback
 Hook is called when bot has received a callback query from Telegram
 
 *Example: Button is pressed*
-#### **Return**
+
+**Return**
+
 1. `Table callbackData`
 
-### **OnUpdate**
+### OnUpdate
 Hook is called when an update received from Telegram
-#### Return
+
+**Return**
+
 1. `Table result`
 
-### **OnChatAdded**
+### OnChatAdded
 Hook is called when a new chat has been added
-#### Return
+
+**Return**
+
 1. `String chatId`
 
-### **OnChatRemove**
+### OnChatRemove
 Hook is called when a chat has been removed
-#### Return
+
+**Return**
+
 1. `String chatId`
 
-### **OnSave**
+### OnSave
 Hook is called when bot's data has been saved
