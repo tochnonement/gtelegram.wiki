@@ -45,7 +45,7 @@ end, "Hello", "HTML", "443322208")
 Syncs all commands with Telegram, so we can use autocompletion
 
 ### CreateCommand
-Creates a command
+Creates a [command](https://github.com/tochnonement/gtelegram/wiki/Classes#command)
 
 *Note: Always finish creation by Validate method*
 
