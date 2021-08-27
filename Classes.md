@@ -213,7 +213,7 @@ message:Send()
 
 
 ### CreateReplyKeyboard
-Creates an reply keyboard
+Creates a reply keyboard
 
 **Return**
 1. `ReplyKeyboard keyboard`
