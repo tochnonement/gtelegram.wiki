@@ -13,6 +13,14 @@ Makes a request with given method and provided data
 1. `Table data` Data to pass
 1. `(Optional) Function callback` Callback if request had success
 
+**Example**
+```lua
+bot:Request("sendMessage", {
+    text = "Hello",
+    chat_id = "443322208"
+})
+```
+
 ### Queue
 Adds a function in bot's processing queue
 
@@ -24,12 +32,13 @@ Adds a function in bot's processing queue
 **Example**
 
 ```lua
-bot:Queue(function(bot, text, parseMode)
+bot:Queue(function(bot, text, parseMode, chatId)
     bot:Request("sendMessage", {
         text = text,
-        parse_mode = parseMode
+        parse_mode = parseMode,
+        chat_id = chatId
     })
-end, "Hello", "HTML")
+end, "Hello", "HTML", "443322208")
 ```
 
 ### SyncCommands
@@ -76,6 +85,8 @@ bot:CreateMessage()
 :Send()
 ```
 
+![Result](https://i.imgur.com/ZLWQ6IF.png)
+
 ### CreateDice
 Creates a message with dice
 
@@ -85,7 +96,7 @@ Creates a message with dice
 
 **Example**
 
-```lua=
+```lua
 bot:CreateDice()
     :ChangeEmoji("bowling")
     :Everyone()
@@ -101,7 +112,7 @@ Creates a vote (poll)
 
 **Example**
 
-```lua=
+```lua
 bot:CreateVote()
     :SetQuestion("How are you today?")
     :AddOption("Awesome")
@@ -113,6 +124,8 @@ bot:CreateVote()
 :Send()
 ```
 
+![Result](https://i.imgur.com/nyavYQT.png)
+    
 ## Hooks
 ### OnRequest
 Hook is called when request started
@@ -174,7 +187,7 @@ Creates an inline keyboard
 
 **Example**
 
-```lua=
+```lua
 local keyword = "Cat"
 
 local message = bot:CreateMessage()
@@ -192,8 +205,12 @@ local message = bot:CreateMessage()
     :SetUrl("https://duckduckgo.com/?q=" .. keyword)
 message:Send()
 ```
+
+![Result](https://i.imgur.com/KKt3oKK.png)
+
 **Return**
 1. `InlineKeyboard keyboard`
+
 
 ### CreateReplyKeyboard
 Creates an reply keyboard
