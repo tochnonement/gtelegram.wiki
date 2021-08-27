@@ -68,7 +68,7 @@ bot:CreateCommand()
 ```
 
 ### CreateMessage
-Creates a message with text
+Creates a [message with text](https://github.com/tochnonement/gtelegram/wiki/Classes#message)
 
 **Return**
 
@@ -88,7 +88,7 @@ bot:CreateMessage()
 ![Result](https://i.imgur.com/ZLWQ6IF.png)
 
 ### CreateDice
-Creates a message with dice
+Creates a [message with dice](https://github.com/tochnonement/gtelegram/wiki/Classes#dice)
 
 **Return**
 
@@ -104,7 +104,7 @@ bot:CreateDice()
 ```
 
 ### CreateVote
-Creates a vote (poll)
+Creates a [vote (poll)](https://github.com/tochnonement/gtelegram/wiki/Classes#vote-poll)
 
 **Return**
 
@@ -318,3 +318,38 @@ Adds a option in a list
 
 **Arguments**
 1. `String text`
+
+# Command
+## Methods
+### SetName*
+Sets a name for a command
+
+**Arguments**
+1. `String name`
+
+### SetDescription*
+Sets a description for a command
+
+**Arguments**
+1. `String description`
+
+### SetCallback*
+Sets a callback for a command
+
+**Arguments**
+1. `Function callback`
+
+### SetAliases*
+Sets aliases list
+
+**Arguments**
+1. `Table aliases`
+
+### AddAlias
+Adds an alias for a command
+
+**Arguments**
+1. `String  alias`
+
+### Validate
+A method to finish command creation
