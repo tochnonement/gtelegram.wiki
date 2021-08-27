@@ -1,3 +1,6 @@
+**Note:** Asterisk after a method's name means that this method has an opposite method "Get" to return value
+SetText* means that this class has GetText method aswell
+
 # Bot
 
 ## Methods
@@ -160,3 +163,139 @@ Hook is called when a chat has been removed
 
 ### OnSave
 Hook is called when bot's data has been saved
+
+# Content
+Base class used for inheritance
+## Methods
+### Send
+Sends a content to Telegram
+### CreateInlineKeyboard
+Creates an inline keyboard
+### Example
+```lua=
+local keyword = "Cat"
+
+local message = bot:CreateMessage()
+    message:SetText("What search engine use?")
+    message:Everyone()
+
+    local keyboard = message:CreateInlineKeyboard()
+
+    keyboard:CreateButton()
+    :SetText("Google")
+    :SetUrl("http://www.google.com/search?q=" .. keyword)
+
+    keyboard:CreateButton()
+    :SetText("DuckDuckGo")
+    :SetUrl("https://duckduckgo.com/?q=" .. keyword)
+message:Send()
+```
+**Return**
+1. `InlineKeyboard keyboard`
+
+### CreateReplyKeyboard
+Creates an reply keyboard
+
+**Return**
+1. `ReplyKeyboard keyboard`
+
+### CloseReplyKeyboard
+Closes a reply keyboard
+
+### AddChat
+Adds a chat in message receivers' list
+
+**Arguments**
+1. `String chatId`
+
+### RemoveChatAddChat
+Adds a chat from message receivers' list
+
+**Arguments**
+1. `String chatId`
+
+### Everyone
+Adds every chat in message receivers' list
+
+# Message
+Inherits methods from Content
+## Methods
+### SetText*
+Sets a text for a message
+
+**Arguments**
+
+1. `String text`
+
+
+### SetParseMode*
+Sets a parse mode for a message
+
+**Available**
+- MarkdownV2
+- HTML
+
+**Arguments**
+1. `String parseMode`
+
+# Dice
+Inherits methods from Content
+## Methods
+### ChangeEmoji
+Sets an emoji for a dice by a name
+
+**Available**
+- basketball
+- darts
+- football
+- bowling
+- casino
+- dice
+
+**Arguments**
+1. `String emojiName`
+
+# Vote (poll)
+Inherits methods from Content
+## Methods
+### SetQuestion*
+Sets a question (title) for a vote
+
+**Arguments**
+1. `String question`
+
+### SetOptions*
+Sets an option list for a vote
+
+**Arguments**
+1. `Table options`
+
+### SetMultipleAnswers*
+Allows people choose multiple options
+
+**Arguments**
+1. `Bool allow`
+
+### SetClosed*
+Immediately after creation closes a vote, maybe used for a preview vote
+
+**Arguments**
+1. `Bool close`
+
+### SetLifeTime*
+Sets a lifetime for a vote (in seconds)
+
+**Arguments**
+1. `Number seconds`
+
+### SetCloseDate*
+Sets a close date for a vote (Unix time)
+
+**Arguments**
+1. `Number unix`
+
+### AddOption
+Adds a option in a list
+
+**Arguments**
+1. `String text`
